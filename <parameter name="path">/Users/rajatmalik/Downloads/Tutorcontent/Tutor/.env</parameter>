@@ -1,0 +1,4 @@
+<parameter name="content"># Tutor Frontend Environment Variables
+# API URL - Updated to port 5002 to avoid conflicts
+VITE_API_URL=http://localhost:5002/api
+</parameter>

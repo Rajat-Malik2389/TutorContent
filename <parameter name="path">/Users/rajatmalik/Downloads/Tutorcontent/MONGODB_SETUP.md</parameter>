@@ -1,0 +1,144 @@
+<parameter name="content"># MongoDB Setup Guide
+
+## Current Error
+```
+MongoDB connection error: Error: querySrv ENOTFOUND _mongodb._tcp.cluster.mongodb.net
+```
+
+This means the MongoDB connection string in `.env` is invalid.
+
+---
+
+## Option 1: Use MongoDB Atlas (Cloud) - Recommended
+
+### Step 1: Create Free MongoDB Atlas Account
+1. Go to: https://www.mongodb.com/atlas/database
+2. Click "Try Free" → Create account
+3. Verify email
+
+### Step 2: Create Free Cluster
+1. Click "Create" to deploy a free cluster
+2. Choose "Free" tier (M0)
+3. Select region closest to you (e.g., Mumbai, Singapore)
+4. Click "Create Cluster" (takes ~3 minutes)
+
+### Step 3: Create Database User
+1. Click "Database Access" → "Add New Database User"
+2. Username: `tutoradmin`
+3. Password: `TutorPass123` (or generate one)
+4. Role: "Database Admin"
+5. Click "Add User"
+
+### Step 4: Network Access (Allow All)
+1. Click "Network Access" → "Add IP Address"
+2. Select "Allow Access from Anywhere" (0.0.0.0/0)
+3. Click "Confirm"
+
+### Step 5: Get Connection String
+1. Click "Database" → "Connect" → "Connect your application"
+2. Copy the connection string:
+```
+mongodb+srv://tutoradmin:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+```
+
+### Step 6: Update server/.env
+```env
+MONGO_URI=mongodb+srv://tutoradmin:YOUR_PASSWORD@cluster0.abc123.mongodb.net/tutor?retryWrites=true&w=majority
+```
+
+---
+
+## Option 2: Use MongoDB Community Edition (Local)
+
+### Install MongoDB on Mac
+```bash
+# Using Homebrew
+brew tap mongodb/brew
+brew install mongodb-community@7.0
+
+# Start MongoDB
+brew services start mongodb-community@7.0
+```
+
+### Or Use MongoDB Compass (GUI + Local Server)
+1. Download: https://www.mongodb.com/try/download/compass
+2. Install and open
+3. Connect to: `mongodb://localhost:27017`
+
+### Update server/.env
+```env
+MONGO_URI=mongodb://localhost:27017/tutor
+```
+
+---
+
+## Option 3: Use MongoDB Atlas Free Tier (Quick Start)
+
+If you already have an Atlas cluster but the connection string is wrong:
+
+1. Go to https://cloud.mongodb.com
+2. Click your cluster
+3. Click "Connect" → "Connect your application"
+4. Copy the connection string
+5. Replace `<password>` with your database user password
+
+Example:
+```
+MONGO_URI=mongodb+srv://tutoradmin:MyRealPassword@cluster0.abc123.mongodb.net/tutor?retryWrites=true&w=majority
+```
+
+---
+
+## Quick Test - Use This Connection String
+
+If you create a user `admin` with password `admin123` on Atlas:
+
+```env
+MONGO_URI=mongodb+srv://admin:admin123@cluster0.abc123.mongodb.net/tutor?retryWrites=true&w=majority
+```
+
+**Replace `abc123` with your actual cluster name!**
+
+---
+
+## Verify Connection
+
+```bash
+cd /Users/rajatmalik/Downloads/Tutorcontent/server
+npm run dev
+```
+
+Expected output:
+```
+Server running on port 5001
+MongoDB connected
+```
+
+---
+
+## Troubleshooting
+
+| Error | Solution |
+|-------|----------|
+| `ENOTFOUND _mongodb._tcp.cluster.mongodb.net` | Cluster name is wrong or no internet |
+| `Authentication failed` | Wrong username/password in connection string |
+| `Network is unreachable` | Check internet connection |
+| `timeout` | Add `&connectTimeoutMS=30000` to connection string |
+
+---
+
+## Updated .env Example
+
+```env
+# Server Environment Variables
+MONGO_URI=mongodb+srv://username:password@cluster0.abc123.mongodb.net/tutor?retryWrites=true&w=majority
+JWT_SECRET=your-super-secret-jwt-key
+PORT=5001
+EMAIL_USER=your-email@gmail.com
+EMAIL_PASSWORD=your-app-password
+EMAIL_SERVICE=gmail
+FRONTEND_URL=http://localhost:5173
+```
+
+**Important**: Replace `username`, `password`, and `cluster0.abc123` with your actual values!
+</parameter>
